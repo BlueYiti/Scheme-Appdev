@@ -20,4 +20,4 @@
 (display (car result))
 (display " Letter grade: ")
 (display (cadr result))
-(newline))
+(newline)
