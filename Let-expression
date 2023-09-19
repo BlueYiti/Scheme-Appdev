@@ -1,0 +1,9 @@
+(define (total-rainfall-in-baguio rainfall-data)
+  (let ((total (apply + rainfall-data)))
+    (display "Total rainfall in Baguio for the week: ")
+    (display total)(display "ghj")
+    (newline)))
+
+(define baguio-weekly-rainfall '(5 10 7 8 12 6 9)) ;
+
+(total-rainfall-in-baguio baguio-weekly-rainfall)
