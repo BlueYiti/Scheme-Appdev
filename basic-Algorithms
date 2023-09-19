@@ -1,0 +1,31 @@
+(define (calculate-bmi weight-kg height-m)
+  ;; Calculate BMI with the BMI Formula: BMI = weight (kg) / (height (m) * height (m))
+  (define bmi (/ weight-kg (* height-m height-m)))
+  
+  ;; To classify the calculated BMI
+  (define (classify-bmi bmi-value)
+    (cond
+      ((< bmi-value 18.5) "Underweight")
+      ((< bmi-value 24.9) "Normal weight")
+      ((< bmi-value 29.9) "Overweight")
+      (else "Obese")))
+
+  ;;To display results:
+  (display "Weight (kg): ")
+  (display weight-kg)
+  (newline)
+  (display "Height (m): ")
+  (display height-m)
+  (newline)
+  (display "BMI: ")
+  (display bmi)
+  (newline)
+  (display "Classification: ")
+  (display (classify-bmi bmi))
+  (newline))
+
+;; Example
+(define patient-weight 70) ; Weight 
+(define patient-height 1.75) ; Height 
+
+(calculate-bmi patient-weight patient-height)
