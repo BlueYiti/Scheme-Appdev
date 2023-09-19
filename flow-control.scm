@@ -1,0 +1,5 @@
+(display "Temperature Program in Celsius")
+(define (check_temperature name temperature)
+  (if (> temperature 37.8)
+      (display (string-append "Alert: " name " has a fever!"))
+      (display (string-append name " has a normal temperature."))))
