@@ -1,0 +1,98 @@
+#lang racket
+(define (replace-at lst index value)
+  (if (null? lst)
+      '()
+      (if ( = index 0)
+          (cons value (cdr lst))
+          (cons (car lst) (replace-at (cdr lst) (- index 1) value)))))
+
+(define parking-lot '()) ; Represents the parking lot as a list
+
+(define (initialize-parking-lot num-spots)
+  ; Initialize the parking lot with the specified number of spots, all initially available.
+  (set! parking-lot (make-list num-spots #t)))
+
+(define (park-car)
+  ; Park a car in the first available spot.
+  (let ((spot (find-empty-spot parking-lot)))
+    (if spot
+        (begin
+          (set! parking-lot (replace-at parking-lot spot #f)) ; Mark the spot as occupied
+          (display "Car parked successfully.\n"))
+        (display "Parking lot is full. No available spots.\n"))))
+
+(define (leave-car)
+  ; Allow a car to leave, freeing up its parking spot.
+  (let ((spot (find-occupied-spot parking-lot)))
+    (if spot
+        (begin
+          (set! parking-lot (replace-at parking-lot spot #t)) ; Mark the spot as available
+          (display "Car has left the parking lot.\n"))
+        (display "No cars are parked in the parking lot.\n"))))
+
+(define (find-empty-spot parking-lot)
+  ; Find the first available parking spot.
+  (let loop ((spots parking-lot) (index 0))
+    (cond
+      ((null? spots) #f) ; No empty spots found
+      ((car spots) index) ; Found an empty spot
+      (else (loop (cdr spots) (+ index 1))))))
+
+(define (find-occupied-spot parking-lot)
+  ; Find the first occupied parking spot.
+  (let loop ((spots parking-lot) (index 0))
+    (cond
+      ((null? spots) #f) ; No occupied spots found
+      ((not (car spots)) index) ; Found an occupied spot
+      (else (loop (cdr spots) (+ index 1))))))
+
+(define (display-parking-lot-status)
+  ; Display the current status of parking spots (available/occupied) and a summary.
+  (let ((available-count 0)
+        (occupied-count 0))
+    (display "Parking Lot Status:\n")
+    (for-each
+     (lambda (spot)
+       (if spot
+           (begin
+             (display "Available  ")
+             (set! available-count (+ available-count 1)))
+           (begin
+             (display "Occupied   ")
+             (set! occupied-count (+ occupied-count 1)))))
+     parking-lot)
+    (newline)
+    (display "Available Spots: ")
+    (display available-count)
+    (newline)
+    (display "Occupied Spots: ")
+    (display occupied-count)
+    (newline)))
+
+(define (display-spot spot)
+  ; Display the status of an individual parking spot.
+  (if spot
+      (display "Available  ")
+      (display "Occupied   ")))
+
+(define (main)
+  (display "Simple Parking System\n")
+  (display "======================\n")
+  (display "1. Park Car\n")
+  (display "2. Leave Car\n")
+  (display "3. Check Parking Lot Status\n")
+  (display "4. Exit\n")
+  (display "======================\n")
+  (let loop ()
+    (display "Please select an option (1/2/3/4): ")
+    (let ((choice (string->number (read-line))))
+      (cond
+        (( = choice 1) (park-car) (loop))
+        (( = choice 2) (leave-car) (loop))
+        (( = choice 3) (display-parking-lot-status) (loop))
+        (( = choice 4) (display "Goodbye!\n"))
+        (else (display "Invalid choice. Please select 1, 2, 3, or 4.\n") (loop))))))
+
+; Initialize the parking lot with 10 spots.
+(initialize-parking-lot 10)
+(main)
